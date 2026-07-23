@@ -1,12 +1,10 @@
+// ✅ IMPORT html-nya — ini yang bikin Bun nge-bundle <script> & expose route-nya
+import indexHtml from "./index.html";
+
 const API_BASE = "https://logam-mulia-api.iamutaki.workers.dev";
 
 const server = Bun.serve({
   port: 3000,
-
-  development: {
-    hmr: true,
-    console: true, 
-  },
 
   routes: {
     "/api/*": async (req) => {
@@ -14,17 +12,23 @@ const server = Bun.serve({
       const target = `${API_BASE}${url.pathname}${url.search}`;
       console.log(`📡 Proxy → ${target}`);
       try {
-        const res = await fetch(target, {
-          headers: { Accept: "application/json" },
+        const res = await fetch(target, { headers: { Accept: "application/json" } });
+        const text = await res.text(); 
+        return new Response(text, {
+          status: res.status,
+          headers: { "Content-Type": "application/json" },
         });
-        const data = await res.json();
-        return Response.json(data, { status: res.status });
       } catch (err) {
         return Response.json({ success: false, error: String(err) }, { status: 502 });
       }
     },
 
-    "/": Bun.file(import.meta.dir + "/index.html"),
+    "/": indexHtml,
+  },
+
+  development: {
+    hmr: true,
+    console: true,
   },
 });
 
