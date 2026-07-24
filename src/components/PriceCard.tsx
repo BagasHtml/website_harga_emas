@@ -1,50 +1,66 @@
+// src/components/PriceCard.tsx
 import React from "react";
+import { TrendingUp, TrendingDown, Scale } from "lucide-react";
 import type { GoldSourceData } from "../types/gold";
-import { formatRupiah, formatDate } from "../utils/formatDate";
 
-const oneGram = (d: GoldSourceData) =>
-  d.harga.find((h) => h.berat === 1) ?? d.harga[0];
+interface PriceCardProps {
+  data: GoldSourceData;
+}
 
-export const PriceCard: React.FC<{ data: GoldSourceData }> = ({ data }) => {
-  const g = oneGram(data);
+export const PriceCard: React.FC<PriceCardProps> = ({ data }) => {
+  // Safety check: Jika harga tidak ada, tampilkan placeholder
+  if (!data.harga || data.harga.length === 0) {
+    return (
+      <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+        <h3 className="font-bold text-lg text-gray-800 mb-2">{data.nama}</h3>
+        <p className="text-sm text-gray-500">Data harga belum tersedia.</p>
+      </div>
+    );
+  }
+
+  // Ambil harga 1 gram atau item pertama sebagai fallback
+  const primaryPrice = data.harga.find((h) => h.berat === 1) ?? data.harga[0];
+
+  const formatRupiah = (val: number | undefined) => {
+    if (typeof val !== "number") return "-";
+    return new Intl.NumberFormat("id-ID", { 
+      style: "currency", currency: "IDR", minimumFractionDigits: 0 
+    }).format(val);
+  };
 
   return (
-    <article className="group rounded-xl border border-line bg-white p-5 shadow-card hover:shadow-cardHover hover:border-dev-blue/40 transition">
-      {/* kategori (mirip label fitur docs) */}
-      <p className="text-[11px] font-medium uppercase tracking-wider text-dev-blue">
-        {data.source}
-      </p>
-
-      <h3 className="mt-1 text-lg font-medium text-ink-900">{data.nama}</h3>
-
-      {g ? (
-        <div className="mt-4 flex items-baseline justify-between">
-          <div>
-            <p className="text-xs text-ink-500">Beli · {g.berat} {g.satuan}</p>
-            <p className="text-2xl font-medium text-dev-green tnum">
-              {formatRupiah(g.harga_beli)}
-            </p>
-          </div>
-          <div className="text-right">
-            <p className="text-xs text-ink-500">Jual</p>
-            <p className="text-2xl font-medium text-dev-blue tnum">
-              {formatRupiah(g.harga_jual)}
-            </p>
-          </div>
-        </div>
-      ) : (
-        <p className="mt-4 text-sm text-ink-400">Data tidak tersedia</p>
-      )}
-
-      <div className="mt-5 pt-4 border-t border-lineLight flex items-center justify-between">
-        <span className="text-xs text-ink-400">🕐 {formatDate(data.last_updated)}</span>
-        <a
-          href="#perbandingan"
-          className="text-sm font-medium text-dev-blue hover:text-dev-blueDark inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 transition"
-        >
-          Detail <span aria-hidden>→</span>
-        </a>
+    <div className="group rounded-xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition-all duration-200">
+      <div className="flex items-center justify-between mb-4">
+        <h3 className="font-bold text-lg text-gray-900 truncate pr-2">{data.nama}</h3>
+        <Scale size={18} className="text-gray-400 shrink-0" />
       </div>
-    </article>
+
+      <div className="space-y-3">
+        <div className="flex items-center justify-between p-3 bg-green-50 rounded-lg border border-green-100">
+          <div className="flex items-center gap-2">
+            <TrendingUp size={16} className="text-green-600" />
+            <span className="text-xs font-medium text-green-700 uppercase tracking-wider">Harga Beli</span>
+          </div>
+          <span className="font-bold text-green-700 text-lg">
+            {formatRupiah(primaryPrice.harga_beli)}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-between p-3 bg-red-50 rounded-lg border border-red-100">
+          <div className="flex items-center gap-2">
+            <TrendingDown size={16} className="text-red-600" />
+            <span className="text-xs font-medium text-red-700 uppercase tracking-wider">Harga Jual</span>
+          </div>
+          <span className="font-bold text-red-700 text-lg">
+            {formatRupiah(primaryPrice.harga_jual)}
+          </span>
+        </div>
+      </div>
+
+      <div className="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center text-xs text-gray-500">
+        <span>{primaryPrice.berat} {primaryPrice.satuan}</span>
+        <span>Update: {new Date(data.last_updated).toLocaleTimeString("id-ID")}</span>
+      </div>
+    </div>
   );
 };

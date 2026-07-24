@@ -1,36 +1,3 @@
-export interface GoldPriceItem {
-  berat: number;
-  harga_beli: number;
-  harga_jual: number;
-  satuan: string;
-}
-
-export interface GoldSourceData {
-  source: string;
-  nama: string;
-  harga: GoldPriceItem[];
-  last_updated: string;
-}
-
-export interface GoldPriceResponse {
-  success: boolean;
-  data?: GoldSourceData[];
-  error?: string;
-}
-
-export interface GoldHistoryItem {
-  tanggal: string;
-  harga_beli: number;
-  harga_jual: number;
-  berat: number;
-}
-
-export interface GoldHistoryResponse {
-  success: boolean;
-  data?: GoldHistoryItem[];
-  error?: string;
-}
-
 export type GoldSource =
   | "anekalogam" | "bankbsi" | "brankaslm" | "cermati"
   | "emasku" | "galeri24" | "hargaemas-com" | "hargaemas-net"
@@ -58,3 +25,47 @@ export const SOURCE_LABELS: Record<GoldSource, string> = {
   sampoernagold: "Sampoerna Gold",
   treasury: "Treasury",
 };
+
+export interface GoldPriceItem {
+  berat: number;
+  harga_beli: number;
+  harga_jual: number;
+  satuan: string;
+}
+
+export interface AllPricesResponse {
+  success: boolean;
+  data: GoldPriceItem[];
+  timestamp?: string;
+  error?: string;
+}
+
+export interface GoldSourceData {
+  source: GoldSource; 
+  nama: string;
+  harga: GoldPriceItem[];
+  last_updated: string;
+}
+
+export interface SingleSourceResponse {
+  success: boolean;
+  data: GoldSourceData;
+  timestamp?: string;
+  error?: string;
+}
+
+export type GoldApiResponse = AllPricesResponse | SingleSourceResponse;
+
+export interface GoldHistoryItem {
+  tanggal: string;
+  harga_beli: number;
+  harga_jual: number;
+  berat: number;
+}
+
+export interface GoldHistoryResponse {
+  success: boolean;
+  data: GoldHistoryItem[];
+  timestamp?: string;
+  error?: string;
+}

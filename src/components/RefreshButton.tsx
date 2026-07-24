@@ -1,50 +1,24 @@
-import React from "react";
+import { RefreshCw } from "lucide-react";
 
-interface Props {
+interface RefreshButtonProps {
   onClick: () => void;
   loading: boolean;
-  variant?: "primary" | "icon" | "ghost";
+  variant?: "icon" | "full";
 }
 
-export const RefreshButton: React.FC<Props> = ({ onClick, loading, variant = "primary" }) => {
-  const base =
-    "inline-flex items-center justify-center gap-2 rounded-full font-medium transition select-none disabled:opacity-60";
+export const RefreshButton: React.FC<RefreshButtonProps> = ({ onClick, loading, variant = "full" }) => {
+  const btnClass = variant === "icon" 
+    ? "p-2 rounded-full hover:bg-gray-100 transition" 
+    : "px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition flex items-center gap-2";
 
-  if (variant === "icon") {
-    return (
-      <button
-        onClick={onClick}
-        disabled={loading}
-        title="Perbarui harga"
-        className={`${base} h-9 w-9 border border-line text-ink-700 hover:bg-surface hover:border-ink-400`}
-      >
-        <span className={loading ? "animate-spin inline-block" : "inline-block"}>⟳</span>
-      </button>
-    );
-  }
-
-  if (variant === "ghost") {
-    return (
-      <button
-        onClick={onClick}
-        disabled={loading}
-        className={`${base} h-9 px-4 text-dev-blue hover:bg-blue-50`}
-      >
-        <span className={loading ? "animate-spin inline-block" : "inline-block"}>⟳</span>
-        Perbarui
-      </button>
-    );
-  }
-
-  // primary — hijau Android (CTA ikonik)
   return (
-    <button
-      onClick={onClick}
+    <button 
+      onClick={onClick} 
       disabled={loading}
-      className={`${base} h-11 px-6 bg-dev-green text-white text-[15px] hover:bg-dev-greenBright shadow-sm`}
+      className={`${btnClass} ${loading ? "opacity-50 cursor-not-allowed" : ""}`}
     >
-      <span className={loading ? "animate-spin inline-block" : "inline-block"}>⟳</span>
-      {loading ? "Memperbarui…" : "Perbarui Harga"}
+      <RefreshCw size={18} className={loading ? "animate-spin" : ""} />
+      {variant === "full" && <span>Perbarui Harga</span>}
     </button>
   );
 };

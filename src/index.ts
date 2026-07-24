@@ -1,4 +1,3 @@
-// ✅ IMPORT html-nya — ini yang bikin Bun nge-bundle <script> & expose route-nya
 import indexHtml from "./index.html";
 
 const API_BASE = "https://logam-mulia-api.iamutaki.workers.dev";

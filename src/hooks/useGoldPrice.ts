@@ -1,46 +1,31 @@
 import { useState, useEffect, useCallback } from "react";
 import { emasApi } from "../api/emasApi";
-import type { GoldSourceData, GoldSource } from "../types/gold";
+import type { GoldSource, GoldSourceData } from "../types/gold";
 
-interface UseGoldPriceReturn {
-  data: GoldSourceData[];
-  loading: boolean;
-  error: string | null;
-  refetch: () => void;
-}
-
-export const useGoldPrice = (source?: GoldSource): UseGoldPriceReturn => {
-  const [data, setData] = useState<GoldSourceData[]>([]);
-  const [loading, setLoading] = useState(true);
+export const useGoldPrice = (source?: GoldSource) => {
+  const [data, setData] = useState<GoldSourceData | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
 
   const fetchData = useCallback(async () => {
+    if (!source) {
+      setData(null);
+      setLoading(false);
+      setError(null);
+      return;
+    }
+
     setLoading(true);
     setError(null);
     try {
-      const res = source
-        ? await emasApi.getPriceBySource(source)
-        : await emasApi.getAllPrices();
-
-      console.log("[useGoldPrice] full response:", res);
-
-      if (!res.success) {
-        setError(res.error || "Gagal mengambil data");
-        setData([]);
-        return;
+      const response = await emasApi.getPriceBySource(source);
+      if (!response.success || !response.data) {
+        throw new Error("API mengembalikan data kosong atau gagal");
       }
-
-      if (Array.isArray(res.data)) {
-        setData(res.data);
-      } else {
-        console.warn("[useGoldPrice] data BUKAN array:", res.data);
-        setData([]);
-        setError("Struktur response bukan array. Cek Console untuk raw response, lalu paste ke sini.");
-      }
+      setData(response.data);
     } catch (err) {
-      console.error("[useGoldPrice] exception:", err);
-      setError(err instanceof Error ? err.message : "Terjadi kesalahan");
-      setData([]);
+      console.error("[useGoldPrice] Error:", err);
+      setError(err instanceof Error ? err.message : "Gagal memuat harga");
     } finally {
       setLoading(false);
     }

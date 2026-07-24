@@ -1,51 +1,18 @@
 <!DOCTYPE html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Logam Mulia — Harga Emas Hari Ini</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              ink: { 900: "#202124", 700: "#3c4043", 500: "#5f6368", 400: "#80868b" },
-              dev: {
-                blue: "#1a73e8",
-                blueDark: "#1765cc",
-                green: "#1e8e3e",
-                greenBright: "#34a853",
-                lime: "#c2ff3d",
-              },
-              line: "#dadce0",
-              lineLight: "#e8eaed",
-              surface: "#f8f9fa",
-              surface2: "#f1f3f4",
-            },
-            fontFamily: {
-              sans: ["Roboto", "Google Sans", "system-ui", "sans-serif"],
-              mono: ["Roboto Mono", "monospace"],
-            },
-            boxShadow: {
-              card: "0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15)",
-              cardHover: "0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15)",
-            },
-          },
-        },
-      };
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="./frontend.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logam Mulia — Harga Emas Hari Ini</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/index.ts"></script>
+</body>
 </html>
